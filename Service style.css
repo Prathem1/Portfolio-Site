@@ -1,0 +1,716 @@
+header {
+
+            position: relative;
+
+            opacity: 0;
+
+            transform: translateX(-50px); /* Initially position it to the left */
+
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1), opacity 1s ease-out, filter 1.5s ease-out;
+
+            filter: blur(1px); /* Apply initial blur */
+
+        }
+
+        header.show {
+
+            opacity: 1;
+
+            transform: translateX(0); /* Slide it to its place from the left */
+
+            filter: blur(0); /* Remove blur */
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+.navbar {
+  background-image: linear-gradient(#6c54fc , #d051fa);
+  box-shadow: 0 2.8px 4.8px rgba(0, 0, 0, 0.8);      
+  position: fixed;
+  height:2.3cm;
+  width: 100%;
+  left:0.1px;
+  top:0;
+  z-index: 1000; 
+margin-bottom: 2cm;
+}
+.dark-mode .navbar {
+
+  box-shadow: 0 3px 4.8px rgba(255, 255, 255, 0.9);
+
+  }
+.navbar .menu-icon {
+  cursor: pointer;
+  color: white;
+  font-size: 30px;
+  float: right;
+  display: inline-block;
+  width: auto; /* Or remove width */
+  padding-right: 17px;
+  margin-top: 30px;
+}
+
+
+.navbar .menu {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.50s ease-out;
+  background-color: black;
+  top: 13px;
+  position: relative;
+    width: 100%;
+}
+
+.navbar .menu.active {
+  max-height: 10cm; 
+  overflow: hidden;
+  transform: translateX(0);
+  box-shadow: 0 2.8px 4.8px rgba(0, 0, 0, 0.8); 
+  width: 100%;
+}
+.dark-mode .menu.active {
+  box-shadow: 0 2.8px 4.8px rgba(255, 255, 255, 0.8);
+  }
+.navbar .menu li {  
+  text-align: left;
+   margin-left: 25px; 
+  font-weight: 200;
+}
+
+.navbar .menu li a {
+  display: block;
+  padding: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 20px; /* Adds 10px space inside each list item */
+}
+
+.navbar .menu li a:hover {
+  background-color: #777;
+  border-radius: 30px;
+  margin-right: 10px;
+}
+
+
+
+
+/*this is a about me section*/
+
+.downl {    
+  background-image: linear-gradient(#6c54fc , #d051fa); /* Background Gradient */
+  color: #FFFFFF;
+  padding: 1px;
+  cursor: pointer;
+  width: 4cm;
+  height: 50px;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid transparent; /* Transparent Border */
+  background-clip: padding-box, border-box; 
+  background-origin: border-box;
+  background-image: linear-gradient(#6c54fc , #d051fa), linear-gradient(#6c54fc , #d051fa); 
+  font-size: 14px;
+  margin-left: 23px;
+  margin-top: 12px;
+  text-decoration: none;
+  transition: opacity 0.5s ease; /* Smooth Hover Transition */
+}
+
+
+.naam{
+  height:50px;  
+
+  margin-left:5px;
+
+  margin-top:22px;
+
+  }
+
+
+
+
+
+
+
+@media screen and (min-width: 768px) { /* Applies styles for desktops */
+    .navbar {
+        height: 2.5cm;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+ 
+    }
+
+    .navbar .menu-icon { 
+        display: none; /* Hide hamburger menu on desktop */
+    }
+
+    .navbar .menu {
+        display: flex; /* Ensures horizontal alignment */
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+        max-height: none;
+        position: static;
+        box-shadow: none;
+        transition: none;
+        padding: 0;
+        margin: 0;
+        padding-right: 1.2cm;
+        justify-content: flex-end;
+
+    }
+
+    .navbar .menu li {
+        display: inline-block; /* Ensures inline layout */
+        margin: 0 10px; /* Space between menu items */
+        list-style: none; /* Removes bullet points */
+        padding: 0;
+        margin-top: 10px;
+    }
+
+    .navbar .menu li a {
+        display: inline-block; /* Ensures correct spacing */
+        padding: 10px 15px;
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+        
+    }
+
+    
+
+.naam{
+  height:50px;  
+
+  margin-left:30px;
+
+  margin-top:2px;
+
+  }
+
+
+
+
+
+    .downl {
+       float: right;
+        background: black;
+        border: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+  margin:0;
+  font-family: 'Jost', sans-serif;
+    list-style: none;
+    text-decoration: none;
+    scroll-behavior: smooth;
+    user-select: none;
+  letter-spacing: 0.4px;
+  font-size: 16px;
+    -webkit-font-smoothing: none;
+}
+
+p{
+  text-align: justify; /* Justify the text */            
+  letter-spacing: 0.5px;       
+     padding-left: 12px;
+    padding-right: 12px;
+  
+  
+  }
+
+
+
+    .scroll-content {
+        opacity: 0;
+        transform: translateY(80px); /* Initially positioned below */
+        filter: blur(2px); /* Slightly stronger initial blur for depth */
+        transition: 
+            opacity 1.8s ease-out, 
+            transform 1.6s cubic-bezier(0.65, 0, 0.35, 1), /* More fluid easing */
+            filter 1s ease-out;
+    }
+
+    .scroll-content.show {
+        opacity: 1;
+        transform: translateY(0); /* Moves to its original position */
+        filter: blur(0); /* Clears blur effect */
+    }
+    
+
+
+.title{
+ background-color:#222448;
+  height:160px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 1.7cm;
+  }
+
+.star {
+
+    width: 40px;
+    height: 40px;     
+    margin-bottom: 20px;
+ background-image: linear-gradient(#6c54fc, #d051fa );     
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  position: relative;
+            top: -1.7cm;
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* bubble section*/  
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Adjust as needed */
+    background-color: #fff; /* Adjust as needed */
+}
+
+.bubble {
+    position: absolute;
+  
+    top: 15px;
+    left: -11px;
+    width: 40px;
+    height: 40px;
+    background-color: #228B22; /* Semi-transparent red */
+    border-radius: 50%;
+    animation: bubble 3s infinite;
+}
+
+@keyframes bubble {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3); /* Increase size by 30% */
+    }
+}
+
+.reflection {
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle at 25% 25%, white, rgba(255, 255, 255, 0) 70%);
+    position: absolute;
+    top: 10%;
+    left: 25%;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.cursive-medium {
+            font-family: 'Comic Sans MS', cursive;
+       
+}
+
+
+
+
+
+@media(min-width: 1024px) {
+  .mynoniji {
+  width: 20cm;
+  height: 10cm;
+  }
+  }
+
+
+
+
+
+/*here is start a boxbox */
+div.polaroid {
+
+  position: relative;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.29);
+  border-radius: 10px 5px 15px 20px; /* top-left, top-right, bottom-right, bottom-left */
+  text-align: center;
+  cursor: pointer;
+  margin: 10px;
+  display: inline-block;
+  height: 240px;
+  
+  overflow: hidden;
+ top:2cm;
+}
+
+div.container {
+  padding: 10px;
+  border-radius: 4%;
+  background-image: linear-gradient(#6c54fc, #d051fa);
+  width: 280px;
+  height: 220px;
+  color: white;
+  display: none; /* Initially hidden */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  
+}
+
+div.shutter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 10;
+  transition: height 0.5s ease;
+  height: 100%;
+  border-radius: 4%;  
+  
+}
+
+
+
+        
+        
+div.shutter .shutter-content {
+  transition: opacity 0.5s ease;
+  font-size: 20px;
+}
+
+div.polaroid.open .shutter .shutter-content {
+  opacity: 0; /* Hide the content */
+  transition-delay: 0.2s; /* Delay hiding to match the transition effect */
+}
+
+div.polaroid.open .shutter {
+  height: 0;
+  transition-delay: 0.5s; /* Delay the shutter slide to allow text hiding first */
+
+}
+
+div.polaroid.open .container {
+  display: block; /* Show container content */
+  opacity: 1;
+  transition-delay: 0.7s; /* Fade in after the shutter has fully slid up */
+
+}
+
+  div.container {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease; /* Smooth opacity transition */
+
+}
+a{
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  letter-spacing: 0.5px;
+  }
+
+
+
+
+  p {
+   
+           
+            margin-top: 25px;  /* Space at the top */
+            margin-left: 15px; /* Space on the left */
+            margin-right: 15px; /* Space on the right */
+           font-size: 15px;
+           line-height: 1.5;
+        }
+
+.boola {
+
+  background-image: linear-gradient(#6c54fc , #d051fa);
+
+  color: #FFFFFF;
+
+  height: 30px;
+
+  width: 100px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-left: 0px;
+
+  margin-top: -25px;
+
+  margin-bottom: -10px;  
+
+  position: absolute;
+
+border-radius: 1px 55px 55px 10px; 
+}
+
+
+
+
+
+
+
+
+
+
+
+.cont {
+  margin-bottom: 3cm;
+}
+
+.qqq {
+    margin-top: -9px;
+    
+    color: #404040 ;
+}
+
+.text-group {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.text-group span {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 0; /* Ensure no margin at the bottom */
+    font-weight: bold;
+}
+
+.text-group p {
+    font-size: 14px;
+    color: gray;
+    margin: 0; /* Set margin to 0 for alignment */
+    padding-left: 0; /* Ensure no padding */
+}
+
+/* Adjust this if needed for your layout */
+.text-group {
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* Container-specific styling */
+.contact-section .scroll-content h1 {
+    font-size: 29px;
+    margin-bottom: 40px;
+    padding-left: 29px;
+    margin-top: 4cm;
+}
+
+.contact-section .tedda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.5cm;
+}
+
+.contact-section .ssnaf {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contact-section .fanss {
+    width: 8cm;
+}
+
+.contact-section .item {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between icon and text */
+    margin-bottom: 1.3cm; /* Space between each circle */
+}
+
+.contact-section .fanss i {
+    border-radius: 50%;
+    width: 2cm;
+    height: 2cm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: white;
+    background-image: linear-gradient(#6c54fc, #d051fa);
+    cursor: pointer;
+}
+
+/* Desktop view: horizontal alignment */
+@media (min-width: 768px) {
+    .contact-section .tedda {
+        flex-direction: row;
+        justify-content: center;
+        gap: 50px; /* Adjust as needed for spacing */
+    }
+}
+
+    @media (min-width: 1024px) {
+  .fanss i {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.3), 0 6px 20px 0 rgba(0, 0, 0, 0.99);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.bg-img { 
+  width: 100%; /* Use full width of the parent */
+  max-width: 318px; /* Max width for smaller screens */
+  min-height: 470px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover; /* Changed to 'cover' for better scaling */
+  position: relative;
+  text-align: center;
+  margin: 3px auto; /* Center horizontally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#6c54f9, #cc51fa);
+  padding: 15px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.3), 0 6px 20px 0 rgba(0, 0, 0, 0.99);
+  top:1cm;
+  border-radius:10px;
+  margin-bottom:50px;
+}  
+.dark-mode .bg-img {
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.36), 0 6px 24px rgba(255, 255, 255, 0.35);
+  }
+
+@media (min-width: 600px) {
+  .bg-img {
+    max-width: 590px; /* Limit max width for larger screens */
+  }
+}
+
+/* Full-width input fields */
+  
+input[type=email], textarea[id=subject] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 25px 0;
+  border-radius: 25px;
+  box-sizing: border-box;   
+  resize: vertical;
+  color:1px solid #000000;
+  border: 1px solid white;
+}
+
+input[type=email]:focus, textarea[id=subject]:focus {
+  border:1px solid black;
+  outline: #B8B8B8;
+}
+/* Set a style for the submit button */
+
+.send {
+    font-size: 26px; /* Font size for h2 */
+    color: white; /* Text color */
+}
+
+.lower {
+    font-size: 18px; /* Font size for the lower h4 */
+    color: white; /* Text color */
+}
+
+.let{
+  font-size: 17px;
+}
+
+
+.btn {
+background-color:black;
+  color: white;
+  font-weight: bold;
+  padding: 12px ;
+  cursor: pointer;
+  width: 2.9cm;
+  opacity: 0.9;
+  border-radius: 25px;
+  display: inline-block;
+ border:1px white;
+box-shadow: 0 4px 6px rgba(1, 1, 1, 0.6);
+ transition: box-shadow 1s ease;
+}
+
+.btn:hover {
+  opacity: 1;
+  box-shadow: none;
+}
+
+textarea::placeholder, input::placeholder {
+    color: #000000;}
+    
+
+
+
+
+
+
+
+

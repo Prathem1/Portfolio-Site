@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Projects</title>
+  <link rel="stylesheet" href="Page5R style.css">
+  
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+  
+  
+</head>
+<body>
+    <div class="project-container">
+        <h1>Projects</h1>
+        
+        <div id="project-input-container">
+            <div id="projects" class="input-with-project">
+                <!-- Initial Project Entry -->
+                <div class="date-input">
+                    <span contenteditable="true" class="date-input-field" style="margin-top: 15px;"><b>Month - Month Year</b></span>
+                </div>
+                <div class="project-line" contenteditable="true" oninput="checkEmpty(this)">
+                    <b class="project-editable">Project 1 Title</b>
+                    <div contenteditable="true" class="project-description" oninput="checkEmpty(this)">० Project Descriptions</div>
+                    <br>
+                    <hr class="hidden-hr" style="border: none; border-top: 1px solid black;">
+                </div>
+            </div>
+        </div>
+
+        <div class="project-navigation-buttons">
+            <button type="button" class="project-nav-button" onclick="addProjectLine()">Add Project</button>
+            <button type="button" class="cross-nav-button" onclick="removeProjectLine()">×</button>
+            <div class="navigation-controls">
+                <button class="prev" onclick="goToPreviousPage()"><b>Previous</b></button>
+                <button class="next" onclick="goToNextPage()"><b>Next</b></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="projects.js"></script>
+    <script src="Page5R script.js"></script>
+    <script>
+        let projectIndex = 2; // Start from 2, as Project 1 is already in the HTML
+
+        // Function to add a new project line
+        function addProjectLine() {
+            if (projectIndex <= 5) { // Limit projects to 5
+                const projectSection = document.getElementById('projects');
+
+                // Create the new date input line
+                const newDateInput = document.createElement("div");
+                newDateInput.className = "date-input";
+                newDateInput.innerHTML = `<span contenteditable="true" class="date-input-field"><b>Month - Month Year</b></span>`;
+
+                // Create the new project line
+                const newProjectLine = document.createElement("div");
+                newProjectLine.className = "project-line";
+                newProjectLine.contentEditable = true;
+                newProjectLine.innerHTML = `<b class="project-editable">Project ${projectIndex} Title</b><div contenteditable="true" class="project-description" oninput="checkEmpty(this)">० Project Descriptions</div><br><hr class="hidden-hr" style="border: none; border-top: 1px solid black;">`;
+
+                // Append the new date input and project line to the projects container
+                projectSection.appendChild(newDateInput);
+                projectSection.appendChild(newProjectLine);
+
+                projectIndex++; // Increase project index after adding
+
+                saveProjects(); // Save projects whenever a new line is added
+            } else {
+                alert('You can only add up to 5 projects.');
+            }
+        }
+
+        // Function to remove the last project line (including the initial one)
+        function removeProjectLine() {
+            const projectSection = document.getElementById('projects');
+            const dateInputs = projectSection.getElementsByClassName('date-input');
+            const projectLines = projectSection.getElementsByClassName('project-line');
+
+            if (projectLines.length > 0) { // Check if there are any projects to remove
+                // Remove the most recent date input and project line
+                projectSection.removeChild(dateInputs[dateInputs.length - 1]);
+                projectSection.removeChild(projectLines[projectLines.length - 1]);
+
+                projectIndex--; // Decrease project index
+                saveProjects(); // Save projects after removing a line
+
+                if (projectLines.length === 0) {
+                    projectIndex = 1; // Reset index to 1 when no projects are left
+                }
+            } else {
+                alert('No projects to remove.');
+            }
+        }
+
+        // Check if contenteditable is empty and hide <p> and <hr> elements if true
+        function checkEmpty(element) {
+            const content = element.textContent.trim();
+            const projectLine = element.closest('.project-line');
+            
+            if (content === '') {
+                projectLine.style.display = 'none';
+            } else {
+                projectLine.style.display = 'block';
+            }
+        }
+
+        // Navigation functions
+        function goToNextPage() {
+            saveProjects(); // Save projects before navigating
+            window.location.href = "Page6R index.html"; // Adjust the file name for the next page
+        }
+
+        function goToPreviousPage() {
+            saveProjects(); // Save projects before navigating
+            window.location.href = "Page4R index.html"; // Adjust the file name for the previous page
+        }
+
+        // Function to save projects to session storage
+        function saveProjects() {
+            const projectsContent = document.getElementById('projects').innerHTML;
+            sessionStorage.setItem('projects', projectsContent);
+        }
+
+        // Function to load projects from session storage
+        function loadProjects() {
+            const savedProjects = sessionStorage.getItem('projects');
+            if (savedProjects) {
+                document.getElementById('projects').innerHTML = savedProjects;
+                projectIndex = document.querySelectorAll('.project-line').length + 1; // Adjust project index after loading
+            }
+        }
+
+        // Auto-save on input for each editable project line
+        function enableAutoSave() {
+            const editableElements = document.querySelectorAll('#projects [contenteditable="true"]');
+            editableElements.forEach(element => {
+                element.addEventListener('input', saveProjects); // Save when content is modified
+            });
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            loadProjects(); // Load any saved projects
+            enableAutoSave(); // Enable auto-save functionality
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Page3R style.css">
+    <title>CV Generator - Skills Summary</title>
+    
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+    
+</head>
+
+<body>
+    <div class="container">
+        <h1>Skills Summary</h1>
+  <div id="skills-container">
+            <div id="skills" class="input-with-indicator" contenteditable="true">
+                <b contenteditable="true" class="editable">• Area of Knowledge: </b>     <span class="special"> Specializations</span>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button class="nav-button" onclick="addNewLine()">Add Line</button>
+        </div>
+
+        <div class="nav-container">
+            <button class="nextll" onclick="goBack()"><b>Previous</b></button>
+            <button class="nextll" onclick="goToWorkExperience()"><a href="Page4R index.html"><b>Next</b></a></button>
+        </div>
+    </div>
+
+    <script src="Page3R script.js"></script>
+    <script>
+        // Function to add a new line to the skills section
+        function addNewLine() {
+            const skillsSection = document.getElementById('skills');
+            const maxLines = 5;
+            const currentLines = skillsSection.querySelectorAll('.input-line').length;
+
+            if (currentLines < maxLines) {
+                const newLine = document.createElement("div");
+                newLine.className = "input-line";
+                newLine.contentEditable = true;
+                newLine.innerHTML = '<b contenteditable="true" class="editable">• Area of Knowledge: </b> <span class="special"> Specializations</span>';
+                skillsSection.appendChild(newLine);
+                saveSkills(); // Save skills whenever a new line is added
+            } else {
+                alert("You can only add a maximum of 6 Skills.");
+            }
+        }
+
+        // Navigation back to the education page
+        function goBack() {
+            window.location.href = "Page2R index.html"; // Ensure this filename is correct and has no spaces
+        }
+
+        // Navigation to work experience page
+        function goToWorkExperience() {
+            saveSkills(); // Save skills before navigating
+            window.location.href = "Page4R index.html";
+        }
+
+        // Function to save skills to session storage
+        function saveSkills() {
+            const skillsContent = document.getElementById('skills').innerHTML;
+            sessionStorage.setItem('skills', skillsContent);
+        }
+
+        // Function to load skills from session storage
+        function loadSkills() {
+            const savedSkills = sessionStorage.getItem('skills');
+            if (savedSkills) {
+                document.getElementById('skills').innerHTML = savedSkills;
+            }
+        }
+
+
+        // Call `loadSkills` when the page loads
+        window.onload = loadSkills;
+      
+
+    </script>
+</body>
+
+</html>

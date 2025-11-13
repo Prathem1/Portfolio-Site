@@ -1,0 +1,399 @@
+header {
+
+            position: relative;
+
+            opacity: 0;
+
+            transform: translateX(-50px); /* Initially position it to the left */
+
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1), opacity 1s ease-out, filter 1.5s ease-out;
+
+            filter: blur(1px); /* Apply initial blur */
+
+        }
+
+        header.show {
+
+            opacity: 1;
+
+            transform: translateX(0); /* Slide it to its place from the left */
+
+            filter: blur(0); /* Remove blur */
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+.navbar {
+  background-image: linear-gradient(#6c54fc , #d051fa);
+  box-shadow: 0 2.8px 4.8px rgba(0, 0, 0, 0.8);      
+  position: fixed;
+  height:2.3cm;
+  width: 100%;
+  left:0.1px;
+  top:0;
+  z-index: 1000; 
+margin-bottom: 2cm;
+}
+.dark-mode .navbar {
+
+  box-shadow: 0 3px 4.8px rgba(255, 255, 255, 0.9);
+
+  }
+.navbar .menu-icon {
+  cursor: pointer;
+  color: white;
+  font-size: 30px;
+
+  padding: 19px;
+
+  margin-top:-69px;
+  
+}
+
+.navbar .menu {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.50s ease-out;
+  background-color: black;
+  
+}
+
+.navbar .menu.active {
+  max-height: 10cm; 
+  overflow: hidden;
+  transform: translateX(0);
+  box-shadow: 0 2.8px 4.8px rgba(0, 0, 0, 0.8); 
+}
+.dark-mode .menu.active {
+  box-shadow: 0 2.8px 4.8px rgba(255, 255, 255, 0.8);
+  }
+.navbar .menu li {  
+  text-align: left;
+   margin-left: 25px; 
+  font-weight: 200;
+}
+
+.navbar .menu li a {
+  display: block;
+  padding: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 20px; /* Adds 10px space inside each list item */
+}
+
+.navbar .menu li a:hover {
+  background-color: #777;
+  border-radius: 30px;
+  margin-right: 10px;
+}
+
+
+
+
+/*this is a about me section*/
+
+.downl {    
+  background-image: linear-gradient(#6c54fc , #d051fa); /* Background Gradient */
+  color: #FFFFFF;
+  padding: 1px;
+  cursor: pointer;
+  width: 4cm;
+  height: 50px;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid transparent; /* Transparent Border */
+  background-clip: padding-box, border-box; 
+  background-origin: border-box;
+  background-image: linear-gradient(#6c54fc , #d051fa), linear-gradient(#6c54fc , #d051fa); 
+  font-size: 14px;
+  margin-left: 23px;
+  margin-top: 12px;
+  text-decoration: none;
+  transition: opacity 0.5s ease; /* Smooth Hover Transition */
+}
+
+
+.naam{
+  height:50px;  
+
+  margin-left:5px;
+
+  margin-top:22px;
+
+  }
+
+
+a{
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  letter-spacing: 0.5px;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+p{
+    font-size: 0.9em; /* or any size you prefer */
+    margin-top:-9px;
+    color: #404040;
+  width: auto; /* Adjust the width as needed */
+   font-weight: bold;
+            text-align: justify; /* Justify the text */            
+  letter-spacing: 0.5px;       
+     padding-left: 12px;
+    padding-right: 12px;
+}
+
+
+
+
+
+    .scroll-content {
+        opacity: 0;
+        transform: translateY(80px); /* Initially positioned below */
+        filter: blur(2px); /* Slightly stronger initial blur for depth */
+        transition: 
+            opacity 1.8s ease-out, 
+            transform 1.6s cubic-bezier(0.65, 0, 0.35, 1), /* More fluid easing */
+            filter 1s ease-out;
+    }
+
+    .scroll-content.show {
+        opacity: 1;
+        transform: translateY(0); /* Moves to its original position */
+        filter: blur(0); /* Clears blur effect */
+    }
+    
+    
+    
+    
+    
+    
+
+
+h4 {
+  padding-left: 12px;
+    padding-right: 12px;  
+    
+  }
+
+
+
+h3{  
+  padding-left: 12px;
+    padding-right: 12px;
+  background: linear-gradient(#0000FF , #C72BE3);
+
+  -webkit-background-clip: text; /* For Safari */
+
+  background-clip: text;
+
+  color: transparent;
+  }
+
+.working {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap; /* Allows wrapping to next line */
+
+   padding: 10px;  /* Optional: Adds padding around the container */
+
+    box-sizing: border-box; /* Ensures padding is included in height/width */
+
+}
+
+
+.idea { 
+    display: flex;
+    justify-content: flex-start;    
+    align-items: center;
+    flex-direction: column;
+    height: 6cm;
+    width: 8cm;
+    margin: 5px; /* Adds space between sections */
+    margin-bottom: 10px; /* Ensures enough space below each section */
+    box-sizing: border-box;
+    background-color: #ffffff;
+    padding-left: 12px;
+
+    padding-right: 12px;
+    line-height: 1.3;
+    transition: transform 1s, box-shadow 0.1s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.29);
+    cursor: pointer;
+    border-radius: 13px 5px 15px 20px; /* top-left, top-right, bottom-right, bottom-left */
+}
+
+/* Add this for hover effect */
+.idea:hover {
+    transform: scale(1.05);
+}
+
+
+
+.box {
+  background-color: #222448;
+  margin-bottom: 0.6cm;
+  margin-top: 3cm;
+  width: 176px;
+  height: 55px;
+  text-align: center;
+  border-radius: 13px 5px 15px 20px;
+  margin-right: 115px;
+  display: flex;              /* Enables flexbox layout */
+  align-items: center;        /* Centers content vertically */
+  justify-content: center;    /* Centers content horizontally */
+}
+
+h2 {
+  color: white;
+  font-size: 23px;
+  margin: 0; /* Removes default margin for precise centering */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width: 768px) { /* Tablet screens and up */
+  .working {
+      flex-wrap: nowrap; /* Prevents wrapping on larger screens */
+      gap: 20px; /* Adds spacing between elements */
+  }
+
+  .idea {
+      width: 10cm; /* Increases width for better readability */
+      height: 7cm;
+  }
+
+  .box {
+      width: 220px; /* Enlarges button for better visibility */
+      height: 65px;
+      margin-right: 50px;
+  }
+}
+
+@media (min-width: 1024px) { /* Desktop and laptop screens */
+  .working {
+      justify-content: space-around; /* Distributes elements evenly */
+      padding: 20px;
+  }
+
+  .idea {
+      width: 12cm;
+      height: 8cm;
+      font-size: 1.1em; /* Adjusts text size for readability */
+  }
+
+  .box {
+      width: 250px;
+      height: 70px;
+      font-size: 1.1em;
+      margin-right: 30px;
+  }
+}
+
+
+@media (min-width: 768px) { /* Tablet screens and up */
+  h4, h3 {
+      padding-left: 18px;
+      padding-right: 18px;
+  }
+
+  h3 {
+      font-size: 1.4em; /* Increases font size for better readability */
+  }
+}
+
+@media (min-width: 1024px) { /* Desktop and laptop screens */
+  h4, h3 {
+      padding-left: 24px;
+      padding-right: 24px;
+  }
+
+  h3 {
+      font-size: 1.6em; /* Further increases font size for large screens */
+  }
+}
+
+
+
+
+
+
+@media (min-width: 768px) { /* Tablet screens and up */
+  a {
+      font-size: 1.1em; /* Slightly increases text size for readability */
+      letter-spacing: 0.6px;
+  }
+
+  p {
+      font-size: 1em; /* Adjusts font size for better readability */
+      padding-left: 18px;
+      padding-right: 18px;
+  }
+}
+
+@media (min-width: 1024px) { /* Desktop and laptop screens */
+  a {
+      font-size: 1.2em;
+      letter-spacing: 0.7px;
+  }
+
+  p {
+      font-size: 1.1em;
+      padding-left: 24px;
+      padding-right: 24px;
+      max-width: 800px; /* Restricts line length for better readability */
+      margin: 0 auto; /* Centers text */
+  }
+}

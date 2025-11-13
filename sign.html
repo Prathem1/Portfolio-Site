@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="icon" href="https://img.icons8.com/pastel-glyph/64/browser-windows--v2.png" type="image/png">
+    
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+font-family: 'Arial', sans-serif;
+
+    background-color: #f4f4f4;
+
+    color: #333;
+        }
+
+        header {
+            color: rgb(0, 0, 0);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: center;
+            font-size: 28px;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding:10px;
+        }
+
+
+
+
+
+label {
+  display: block; /* or inline-block */
+  text-align: left;
+  font-weight: bold;
+margin-top: 18px;
+}
+
+
+
+
+        .second-part {
+            background-color: #fefefe;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+
+     
+
+
+        .form-bg {
+            background-color: #ffffff;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .main-heading {
+            margin-top: 20px;
+            font-weight: 500;
+            font-size: 24px;
+        }
+
+        input {
+            width: 100%;
+            max-width: 350px;
+            height: 35px;
+            margin-bottom: 15px;
+            padding: 5px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+
+
+
+
+input[type="text"],
+⇝input[type="email"], 
+input[type="Password"]
+ {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 4px;
+
+    transition: border-color 0.3s;
+
+}
+
+input[type="text"]:focus,
+
+input[type="email"]:focus, 
+
+input[type="Password"]:focus
+{
+
+    border-color: #007BFF;
+
+    outline: none;
+
+}
+
+
+
+
+
+
+
+        .signup-button {
+margin-top: 15px;
+margin-bottom: 20px;
+  background-image: linear-gradient(#6c54fc, #d051fa);
+  color:#FFFFFF;
+  padding: 12px;
+  cursor: pointer;
+  width: 3.8cm;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid;
+  border-image: linear-gradient(#6c54fc, #d051fa) 1;
+  font-size: 14px;
+  font-weight: bold;
+        }
+
+
+
+
+
+
+
+
+
+        .login-direct {
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: left;
+            display: block;
+        }
+
+
+
+
+
+h1 {
+
+    text-align: left;
+    margin-bottom: 30px;
+    background: linear-gradient(#0000FF , #C72BE3);
+  -webkit-background-clip: text; /* For Safari */
+  background-clip: text;
+  color: transparent; /* Hides the original text color */
+}
+
+
+
+
+
+
+
+
+        a {
+            text-decoration: none;
+            color: rgb(19, 46, 249);
+        }
+
+        .feedback {
+            font-size: 12px;
+            color: #555;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Adjustments */
+        @media (min-width: 768px) {
+            .main-content {
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: flex-start;
+            }
+
+            .second-part {
+                width: 50%;
+            }
+
+            .form-bg {
+                padding: 20px;
+            }
+        }
+
+
+
+            .main-heading {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <!-- Left Section: Image -->
+        
+        <!-- Right Section: Signup Form -->
+        <div class="second-part">
+            <center>
+
+                
+                <div class="form-bg">
+                  <h1>Let's Generate Your CV</h1>
+                    
+                    <form action="send.php" class="forms" id="myform" method="POST">
+                      
+ <label for="phone">Email</label>
+                      
+                        <input type="text" id="Email" name="email" placeholder="Enter your email" maxlength="50" size="35" required><br>
+                        <h5 id="emailFeedback" class="feedback">Please enter your email address.</h5>
+                       
+                       
+ <label for="phone">User Name</label>
+                       
+                        <input type="text" id="Username" name="username" placeholder="Enter username" maxlength="20" size="35" required><br>
+                        <h5 id="usernameFeedback" class="feedback">Must have 3-15 characters and no '@'.</h5>
+                       
+                       
+ <label for="phone">Password</label>
+                       
+                        <input type="password" id="Password" name="password" placeholder="Enter your password" maxlength="20" size="35" required ><br>
+                        <h5 id="passwordFeedback" class="feedback">Minimum 8 chars, include 'A' and '@' must.</h5>
+
+
+         <br>              
+<div style="text-align: left;">
+                        <button type="submit" class="signup-button">Sign Up</button><br>
+</div>
+                        <span class="login-direct">Existing user? <a href="log.html">Log in</a></span>
+                    </form>
+                </div>
+            </center>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,399 @@
+/* General Reset */
+body {
+font-family: 'Jost', sans-serif;
+    list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f7f7;
+  color: #333;
+}
+
+/* Buttons Section */
+.buttons {
+  text-align: center;
+  margin: 20px;
+display: flex;
+  gap: 30px; /* Adjust as needed */
+  justify-content: center;
+  
+}
+@media (min-width: 1025px) {
+  .buttons {
+    gap: 50px;
+  }
+}
+
+
+
+.buttons button {
+  font-family: 'Jost', sans-serif;
+  margin-top: 20px;
+  background-image: linear-gradient(#6c54fc, #d051fa); /* Background Gradient */
+  color: #FFFFFF;
+  padding: 10px;
+  cursor: pointer;
+  width: 3.8cm;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid transparent; /* Transparent Border */
+  background-clip: padding-box, border-box; /* Fix Gradient Border */
+  background-origin: border-box;
+  background-image: linear-gradient(#6c54fc, #d051fa), linear-gradient(#6c54fc, #d051fa); 
+  font-size: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7); /* Shadow Effect */
+  transition: box-shadow 1s ease, opacity 0.5s ease; /* Smooth Animation */
+  font-weight: bold;
+}
+
+.buttons button:hover {
+  opacity: 1; /* Full Opacity */
+  box-shadow: none; /* Remove Shadow on Hover */
+}
+
+
+
+
+
+
+
+.cursive-medium {
+            font-family: 'Comic Sans MS', cursive;
+       text-align: center;
+       font-weight: bold;
+       font-size: 60px;
+       margin-top:3cm;
+color: #000000; /* Black text */
+text-shadow: 0 13.36px 8.896px rgba(128, 128, 128, 0.8), 
+             0 -2px 1px rgba(0, 0, 0, 0.9); /* Keep shadows with slight transparency */
+
+}
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cursive-medium {
+    opacity: 0; /* Initially hidden */
+    animation: fadeInDown 1.6s ease-out forwards;
+}
+
+
+
+hr{
+  margin:20px;
+  height: 3px;
+  background-color: black;
+}
+  
+
+
+
+
+h2{
+  background: linear-gradient(#0000FF , #C72BE3); -webkit-background-clip: text; 
+  background-clip: text; 
+  color: transparent; 
+  text-align: left;
+  padding-left: 20px;
+  font-size: 26px;
+}
+@media (min-width: 1025px) {
+  .h2 {
+    font-size: 36px;
+  }
+}
+
+
+
+
+
+p{
+  text-align: left;
+  padding-left: 20px;
+  font-weight: bold;
+  font-size: 20px;
+}
+@media (min-width: 1025px) {
+  .p {
+    font-size: 30px;
+  }
+}
+
+
+
+
+
+/* Section Styling */
+.section {
+  display: none;
+  padding: 20px;
+  text-align: center;
+}
+
+.section.active {
+  display: block;
+}
+
+/* Image Grid */
+.image-grid {
+  display: grid;
+  gap: 15px;
+  padding: 20px;
+}
+
+.image-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+/* Desktop View (Default) */
+@media (min-width: 1025px) {
+  .image-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet View */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile View */
+@media (max-width: 767px) {
+  .image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pencil {
+           
+            margin-left:3cm;
+            position: relative;
+            width: 120px;
+            height: 10px;
+            background-color: black; /* Black pencil body */
+            border-radius: 3px;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.3); /* Shadow only at the bottom */
+    
+        }
+
+        .pencil::before {
+            content: "HB 2 PROFESSIONAL"; /* Pencil Branding */
+            font-size: 8px;
+            color: gold;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: absolute;
+            left: 10px;
+        }
+
+        .eraser {
+            position: absolute;
+            left: -14px;
+            width: 10px;
+            height: 10px;
+            background-color: #d9a7a0; /* Light pink eraser */
+            border-radius: 2px;
+            border: 1px solid #b07d76;
+        }
+
+        .metal-band {
+            position: absolute;
+            left: -5px;
+            width: 6px;
+            height: 10px;
+            background-color: #8c8c8c; /* Metallic band */
+            border: 1px solid #666;
+        }
+
+        .tip {
+           transform: rotate(-90deg);
+            position: absolute;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 10px solid #b57f50; /* Wooden sharpened area */
+        }
+
+        .lead {
+            transform: rotate(-90deg);
+            position: absolute;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            border-top: 6px solid black; /* Graphite lead */
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        @media (min-width: 768px) {
+  .pencil {
+    margin-top: -24.4cm;
+    margin-right: 1cm;
+  }
+}
+        
+        
+        
+.pencil {  
+    position: absolute;  
+    right: -100px;  
+    top: -100px;  
+    animation: throwPencil 1.5s linear 1s forwards;  
+}  
+  
+@keyframes throwPencil {  
+    0% {  
+        right: -100px;  
+        top: -100px;  
+        transform: rotate(0deg);  
+    }  
+    30% {  
+        right: 20%;  
+        top: 30%;  
+        transform: rotate(180deg);  
+    }  
+    60% {  
+        right: 40%;  
+        top: 60%;  
+        transform: rotate(270deg);  
+    }  
+    80% {  
+        right: 50%;  
+        top: 80%;  
+        transform: rotate(360deg);  
+    }  
+    100% {  
+        right: 50%;  
+        top: 74.5%; /* Smooth landing position */  
+        transform: rotate(400deg); /* More rotation for smoother stop */  
+    }  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.container {
+   transform: rotate(24deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 157px;
+    margin-left: 10px;
+    margin-bottom: -22px;
+}
+
+.eraser2 {  
+    width: 30px;  
+    height: 30px;  
+    background-color: deepskyblue;  
+    border-radius: 50%;  
+    border: 2px solid #444;  
+    box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.3);   
+    clip-path: polygon(  
+        50% 0%, 85% 15%, 100% 50%,   
+        85% 85%, 50% 100%, 15% 85%,   
+        0% 50%, 15% 15%  
+    );  
+opacity: 0; /* Hide initially */  
+    animation: heptagonMove 1.5s ease-in-out 2s forwards;  
+}  
+
+@keyframes heptagonMove {
+    0% {
+        transform: translate(100vw, -5cm) rotate(0deg); /* Start off-screen with -2cm margin-top */
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, 0) rotate(-360deg); /* End at normal position (0 margin-top) */
+        opacity: 1;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+

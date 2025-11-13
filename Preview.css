@@ -1,0 +1,255 @@
+body {
+
+            font-family: 'Jost', sans-serif;
+    list-style: none;
+            line-height: 1.6;
+
+            padding: 0 10px;
+
+        }
+
+  .container {
+width: 210mm;         /* A4 width */
+    height: 297mm;
+            /* A4 height */
+    margin: auto;
+
+    background: white;
+    overflow: hidden;
+
+    box-sizing: border-box;
+    padding-right: 39px;
+    transform-origin: top left;
+}
+
+
+
+
+/* Scale the A4 size on smaller screens */
+@media screen and (max-width: 1024px) {
+    .container {
+        transform: scale(0.75);
+    }
+    
+    
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        transform: scale(0.6);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        transform: scale(0.45);
+margin-bottom: -15cm;
+    }
+}
+
+
+
+
+
+
+#skills-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-with-indicator {
+    display: flex;
+    align-items: center;
+}
+
+.editable {
+ display: inline-flex;
+    width: 4cm;/* Adjust to ensure alignment */
+    margin-top: -4px;
+    padding-left: 13px;
+}
+
+.special {
+  
+   overflow-wrap: break-word; /* Break long words */
+    word-break: break-all; /* Allows breaking within long words */
+    white-space: normal; /* Allows wrapping */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        h1, h2 {
+            color: #333;
+        }
+        .section {
+         margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            background: #007BFF;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            top:1px;
+        }
+        .btn:hover {
+            background: #555;
+        }
+        
+
+
+        
+        
+.parent {
+    display: flex; /* Use flexbox for layout */
+    justify-content: flex-end; /* Align child elements to the right */
+}
+
+.conleft {
+    text-align: left; /* Align text to the left within the container */
+    width: auto; /* Set a fixed width to maintain consistent starting position */
+     margin-top: -58px;
+    padding: 10px; /* Optional: Add padding */
+}
+
+.left1, .left2 {
+    margin: 5px 0; /* Space between lines */
+}
+.left2{
+  margin-bottom: -8px;
+}
+
+.topo {
+  margin-top: -35px;
+  margin-bottom:-15px;
+}
+
+
+.topo2 {
+   margin-top: -20px;
+   margin-bottom: -22px;
+ }
+ 
+.tooo {
+   margin-top: -8px;
+ }
+ 
+.companyn{
+  font-weight:bold;
+  font-size:16px;
+  margin-bottom: -20px;
+}
+ 
+.positionn{
+  margin-bottom: -50px;
+}
+.contt{
+  margin-top: -8px;
+}
+
+
+
+
+
+.hidden-hr {
+    visibility: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+ 
+
+.date-input-field {
+    display: block;
+    width: 100%; /* Make sure it takes full width of its container */
+    text-align: right;
+    margin-bottom: -25px;
+    margin-top: -34px;
+    font-weight: bold;
+user-select: none;
+    pointer-events: none;
+}
+
+
+
+
+ 
+
+#projects {
+  user-select: none;
+    pointer-events: none;
+}
+
+.project-description {
+padding-left: 1cm;
+
+}
+
+
+#certifications {
+    user-select: none;
+    pointer-events: none;
+}
+
+.certification-description {
+  padding-left: 1cm;
+}
+
+
+
+.certification-date-input {
+    display: block;
+    width: 100%; /* Make sure it takes full width of its container */
+    text-align: right;
+    margin-bottom: -25px;
+    margin-top: 20px;
+    font-weight: bold;
+    user-select: none;
+    pointer-events: none;
+}
+
+
+.certification-line {
+    margin-bottom: -46px; /* Adjust the value as needed */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.custom-padding {
+   padding-left: 1cm;
+ }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Page1R style.css">
+    <title>CV Generator - User Information</title>
+    
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+</head>
+<body>
+    <div class="container">
+        <h1>Personal Information</h1>
+        <form id="cv-form" onsubmit="storeFormData(event)">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="account1">Social Account 1</label>
+                <input type="text" id="account1" name="account1" placeholder="Enter first social account (e.g. LinkedIn)" required>
+            </div>
+            <div class="form-group">
+                <label for="account2">Social Account 2</label>
+                <input type="text" id="account2" name="account2" placeholder="Enter second social account (e.g. Twitter)"required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="text" id="phone" placeholder="Enter your phone number" required>
+            </div>
+            <button type="submit" class="submit-button"><b>Next</b></button>
+        </form>
+    </div>
+
+    <script>
+        function storeFormData(event) {
+            event.preventDefault(); // Prevent the form from submitting traditionally
+            
+            // Store the form data in session storage
+            sessionStorage.setItem("name", document.getElementById("name").value);
+            sessionStorage.setItem("email", document.getElementById("email").value);
+            sessionStorage.setItem("phone", document.getElementById("phone").value);
+            sessionStorage.setItem("account1", document.getElementById("account1").value);
+            sessionStorage.setItem("account2", document.getElementById("account2").value);
+
+            // Redirect to the next input page (Education details)
+            window.location.href = "Page2R index.html"; // Adjust the file name/path if necessary
+        }
+
+        function populateFormData() {
+            // Retrieve data from session storage and populate the form
+            document.getElementById("name").value = sessionStorage.getItem("name") || "";
+            document.getElementById("email").value = sessionStorage.getItem("email") || "";
+            document.getElementById("phone").value = sessionStorage.getItem("phone") || "";
+            document.getElementById("account1").value = sessionStorage.getItem("account1") || "";
+            document.getElementById("account2").value = sessionStorage.getItem("account2") || "";
+        }
+
+        // Call `populateFormData` when the page loads
+        window.onload = populateFormData;
+    </script>
+</body>
+</html>

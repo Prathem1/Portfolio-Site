@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Page6R style.css">
+    <title>User Certifications</title>
+    
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+    
+</head>
+<body>
+    <div class="certification-container">
+        <h1>Certifications</h1>
+        <div class="certification-input-container">
+            <div class="certification-list" id="certifications">
+                <!-- Certification 1 by default -->
+                <div class="certification-date-input">
+                    <span contenteditable="true" class="certification-date-input-field">
+                        <b>Month Year</b>
+                    </span>
+                </div>
+                <div class="certification-line" contenteditable="true" oninput="checkCertificationEmpty(this)">
+                    <b class="certification-title">Certification 1 Title</b>
+                    <div contenteditable="true" class="certification-description">० Certification Description</div>
+                    <br>
+                    <hr class="hidden-hr" style="border: none; border-top: 1px solid black;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons for adding certifications, removing, and navigation -->
+        <div class="certification-navigation-buttons">
+            <button type="button" class="certification-nav-button" onclick="addCertificationLine()">Add Certification</button>
+            <button type="button" class="cross-nav-button" onclick="removeCertificationLine()">×</button>
+
+            <div class="navigation-controls">
+                <button class="prev" onclick="goToPreviousPage()"><b>Previous</b></button>
+                <button class="next" onclick="goToNextPage()"><b>Next</b></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for adding and managing certifications -->
+    <script>
+        let certificationIndex = 1; // Initialize certification index
+
+        // Function to add a new certification line
+        function addCertificationLine() {
+            const certificationSection = document.getElementById('certifications');
+
+            // Reset certification index to 1 if all certifications are removed
+            if (certificationSection.children.length === 0) {
+                certificationIndex = 1;
+            }
+
+            if (certificationIndex <= 5) { // Limit to 5 certifications
+                // Create the new date input line
+                const newDateInput = document.createElement("div");
+                newDateInput.className = "certification-date-input";
+                newDateInput.innerHTML = `<span contenteditable="true" class="certification-date-input-field"><b>Month Year</b></span>`;
+
+                // Create the new certification line
+                const newCertificationLine = document.createElement("div");
+                newCertificationLine.className = "certification-line";
+                newCertificationLine.contentEditable = true;
+                newCertificationLine.innerHTML = `
+                    <b class="certification-title">Certification ${certificationIndex} Title</b>
+                    <div contenteditable="true" class="certification-description">० Certification Description</div>
+                    <br>
+                    
+                    <hr class="hidden-hr" style="border: none; border-top: 1px solid black; margin-top:10px;">
+                `;
+
+                // Append the new date input and certification line to the certifications container
+                certificationSection.appendChild(newDateInput);
+                certificationSection.appendChild(newCertificationLine);
+
+                certificationIndex++; // Increment the certification index
+                saveCertifications(); // Save certifications whenever a new line is added
+            } else {
+                alert('You can only add up to 5 certifications.');
+            }
+        }
+
+        // Function to remove the last certification line
+        function removeCertificationLine() {
+            const certificationSection = document.getElementById('certifications');
+            const dateInputs = certificationSection.getElementsByClassName('certification-date-input');
+            const certificationLines = certificationSection.getElementsByClassName('certification-line');
+
+            if (certificationLines.length > 0) { // Check if there are any certifications to remove
+                // Remove the most recent date input and certification line
+                certificationSection.removeChild(dateInputs[dateInputs.length - 1]);
+                certificationSection.removeChild(certificationLines[certificationLines.length - 1]);
+
+                certificationIndex--; // Decrease certification index
+                if (certificationIndex < 1) certificationIndex = 1; // Ensure index does not go below 1
+                saveCertifications(); // Save certifications after removing a line
+            } else {
+                alert('No certifications to remove.');
+            }
+        }
+
+        // Check if contenteditable is empty and hide <p> and <hr> elements if true
+        function checkCertificationEmpty(element) {
+            const content = element.textContent.trim();
+            const certificationLine = element.closest('.certification-line');
+            
+            if (content === '') {
+                certificationLine.style.display = 'none';
+            } else {
+                certificationLine.style.display = 'block';
+            }
+        }
+
+        // Navigation functions
+        function goToNextPage() {
+            saveCertifications(); // Save certifications before navigating
+            window.location.href = "Preview index.html"; // Adjust the file name for the next page
+        }
+
+        function goToPreviousPage() {
+            saveCertifications(); // Save certifications before navigating
+            window.location.href = "Page5R index.html"; // Adjust the file name for the previous page
+        }
+
+        // Function to save certifications to session storage
+        function saveCertifications() {
+            const certificationsContent = document.getElementById('certifications').innerHTML;
+            sessionStorage.setItem('certifications', certificationsContent);
+        }
+
+        // Function to load certifications from session storage
+        function loadCertifications() {
+            const savedCertifications = sessionStorage.getItem('certifications');
+            if (savedCertifications) {
+                document.getElementById('certifications').innerHTML = savedCertifications;
+                certificationIndex = document.querySelectorAll('.certification-line').length + 1;
+            }
+        }
+
+        // Load certifications when the page loads
+        window.onload = loadCertifications;
+    </script>
+</body>
+</html>

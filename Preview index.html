@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Preview</title>
+    
+    <link rel="stylesheet" href="Preview.css">
+</head>
+<body>
+    <div class="container" id="cv-content">
+        <div class="section" id="personal-info"></div>
+        <div class="section" id="education">
+            <h2>Education</h2>
+        </div>
+        <div class="section" id="skills">
+            <h2>Skills Summary</h2>
+        </div>
+        <div class="section" id="work-experience">
+            <h2>Work Experience</h2>
+        </div>
+        <div class="section" id="projects">
+            <h2>Projects</h2>
+        </div>
+        <div class="section" id="certifications">
+            <h2>Certifications</h2>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <button class="btn" onclick="editCV()">Edit CV</button>
+    <button class="btn" onclick="printCV()">Print CV</button>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        loadPersonalInfo();
+        loadEducation();
+        loadSkills();
+        loadWorkExperience();
+        loadProjects();
+        loadCertifications();
+    });
+
+    function loadPersonalInfo() {
+        const personalInfo = document.getElementById('personal-info');
+        let content = '';
+
+        const name = sessionStorage.getItem('name');
+        const email = sessionStorage.getItem('email');
+        const phone = sessionStorage.getItem('phone');
+        const account1 = sessionStorage.getItem('account1');
+        const account2 = sessionStorage.getItem('account2');
+
+        if (name) content += `<h1>${name}</h1>`;
+        if (email) content += `<div class="parent"><div class="conleft"><p class="left1"><strong>Email:</strong> ${email}</p>`;
+        if (phone) content += `<p class="left2"><strong>Phone:</strong> ${phone}</p></div></div>`;
+        if (account1) content += `<p class="topo"><u>${account1}</u></p>`;
+        if (account2) content += `<p><u>${account2}</u></p>`;
+        content += `<hr style="border: none; border-top: 1px solid black;margin-top:-15px;">`;
+        personalInfo.innerHTML = content;
+    }
+
+    function loadEducation() {
+        const education = document.getElementById('education');
+        let index = 1;
+        let content = `<p style="text-align: center; font-size: 17px; margin-top:-15px;">EDUCATION</p>`;
+        while (sessionStorage.getItem(`education-${index}`)) {
+            const edu = JSON.parse(sessionStorage.getItem(`education-${index}`));
+            content += `
+                <div>
+                    <p class="topo2"><b>${edu.institution}</b></p>
+                    <p>${edu.field}; ${edu.cgpa}</p>
+                    <div class="parent">
+                        <div class="conleft">
+                            <p class="left1" style="margin-top:-12px;text-align:right;">
+                                ${edu.city}, ${edu.state}, ${edu.country}.
+                            </p>
+                            <p class="tooo"><strong>${edu.startMonth} ${edu.startYear} - ${edu.endMonth} ${edu.endYear}</strong></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            index++;
+        }
+        content += `<hr style="border: none; border-top: 1px solid black; margin-top:-27px;">`;
+        education.innerHTML = content;
+    }
+
+    let content = `<p style="text-align: center; font-size: 17px; margin-bottom:2px; margin-top:-17px;"><b>SKILLS SUMMARY</b></p>`;
+
+    function loadSkills() {
+        const skills = document.getElementById('skills');
+        const skillsContent = sessionStorage.getItem('skills');
+        skills.innerHTML = skillsContent ? skillsContent : '';
+        skills.innerHTML = content + skills.innerHTML;
+        skills.innerHTML += `<hr style="border: none; border-top: 1px solid black; margin-top:-1px;">`;
+    }
+
+    function loadWorkExperience() {
+        const workExperience = document.getElementById('work-experience');
+        let content = '';
+        const companyName = sessionStorage.getItem('companyName');
+        const position = sessionStorage.getItem('position');
+        const startMonth = sessionStorage.getItem('startMonth');
+        const startYear = sessionStorage.getItem('startYear');
+        const endMonth = sessionStorage.getItem('endMonth');
+        const endYear = sessionStorage.getItem('endYear');
+        const tillNow = sessionStorage.getItem('tillNow') === "true";
+        const expertise = sessionStorage.getItem('expertise');
+        const isAnyFieldFilled = companyName || position || (startMonth && startYear && (endMonth && endYear || tillNow)) || expertise;
+
+        if (isAnyFieldFilled) {
+            content += `<p style="text-align: center; font-size: 17px; margin-bottom: -25px; margin-top: -17px;"><b>WORK EXPERIENCE</b></p>`;
+            if (companyName) content += `<p class="companyn"><strong>${companyName}</strong></p>`;
+            if (position) content += `<p class="positionn"><strong>Position:</strong> ${position}</p>`;
+            if (startMonth && startYear) {
+                if (tillNow) {
+                    content += `<p style="text-align:right;"><b>${startMonth} ${startYear} - Present</b></p>`;
+                } else if (endMonth && endYear) {
+                    content += `<p style="text-align:right;"><b>${startMonth} ${startYear} - ${endMonth} ${endYear}</b></p>`;
+                }
+            }
+            if (expertise) content += `<div class="contt">${expertise}</div>`;
+            content += `<hr style="border: none; border-top: 1px solid black; margin-top:-1px;">`;
+        }
+        workExperience.innerHTML = content;
+    }
+
+    function loadProjects() {
+        const projects = document.getElementById('projects');
+        const projectsContent = sessionStorage.getItem('projects');
+        let content = '';
+        if (projectsContent && projectsContent.trim() !== '' && projectsContent.includes('project-line')) {
+            content += `<p style="text-align: center; font-size: 17px; margin-bottom: -25px; margin-top: -17px;"><b>PROJECTS</b></p>`;
+            content += projectsContent;
+            content += `<hr style="border: none; border-top: 1px solid black; margin-top:-37px;">`;
+        }
+        projects.innerHTML = content;
+    }
+
+    function loadCertifications() {
+        const certifications = document.getElementById('certifications');
+        const certificationsContent = sessionStorage.getItem('certifications');
+        let content = '';
+        if (certificationsContent && certificationsContent.trim() !== '' && certificationsContent.includes('certification-line')) {
+            content += `<p style="text-align: center; font-size: 17px; margin-bottom: -25px; margin-top: -17px;"><b>CERTIFICATIONS</b></p>`;
+            content += certificationsContent;
+        }
+        certifications.innerHTML = content;
+    }
+
+    function editCV() {
+        window.location.href = 'Page1R index.html';
+    }
+
+    // Function to print CV
+    function printCV() {
+        window.print();
+    }
+</script>
+</body>
+</html>

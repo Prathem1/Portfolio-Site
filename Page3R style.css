@@ -1,0 +1,237 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: 'Jost', sans-serif;
+    list-style: none;
+
+    background-color: #f4f4f4;
+
+    color: #333;
+
+}
+
+a {
+  text-decoration: none;
+color: white;
+}
+
+
+#skills {
+
+    white-space: nowrap;
+
+    overflow-x: auto;
+
+}
+.container {
+
+    max-width: 800px;
+
+    margin: 50px auto;
+
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+h1 {
+
+    text-align: left;
+
+    margin-bottom: 30px;
+
+    background: linear-gradient(#0000FF, #C72BE3);
+
+    -webkit-background-clip: text; /* For Safari */
+
+    background-clip: text;
+
+    color: transparent; /* Hides the original text color */
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#skills-container {
+
+    border: 1px solid #ccc;
+
+    padding: 15px;
+
+    border-radius: 5px;
+
+    background-color: #f9f9f9; /* Light background for skills section */
+
+    min-height: 150px; /* Minimum height for better visuals */
+     
+}
+
+.input-with-indicator {
+
+    margin-bottom: 15px; /* Space between input lines */
+
+}
+
+.input-line {
+
+    display: flex;
+
+    align-items: center; /* Center items vertically */
+
+    margin-top: 10px; /* Space between lines */
+
+}
+
+.input-line b {
+
+    margin-right: 10px; /* Space between label and input */
+
+}
+
+.nav-button {
+width: 100%;
+
+    padding: 12px;
+
+    background-color: #007BFF; /* Primary color */
+
+    border: none;
+
+    border-radius: 5px; /* Rounded edges */
+
+    color: white;
+
+    font-size: 18px; /* Increased font size */
+
+    font-weight: bold; /* Bold text */
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s; /* Smooth transitions */
+
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* Subtle shadow */
+}
+
+.nav-button:hover {
+background-color: #0056b3;
+    transform: translateY(-1px);    
+}
+
+.navigation-buttons {
+
+    display: flex;
+
+    justify-content: flex-start; /* Align to the start */
+
+    align-items: center; /* Center vertically */
+
+    margin-top: 20px; /* Space above buttons */
+
+}
+
+.nav-container {
+
+    display: flex;
+
+    justify-content: space-between; /* Space between buttons */
+
+    align-items: center; /* Center vertically */
+
+    margin-top: 10px; /* Space above navigation buttons */
+
+}
+
+.prevll, .nextll {
+  margin-top: 20px;
+  background-image: linear-gradient(#6c54fc, #d051fa); /* Background Gradient */
+  color: #FFFFFF;
+  padding: 10px;
+  cursor: pointer;
+  width: 3.8cm;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid transparent; /* Transparent Border */
+  background-clip: padding-box, border-box; 
+  background-origin: border-box;
+  background-image: linear-gradient(#6c54fc, #d051fa), linear-gradient(#6c54fc, #d051fa);
+  font-size: 14px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7); /* Shadow Effect */
+  transition: box-shadow 1s ease, opacity 0.5s ease; /* Smooth Hover Effect */
+}
+
+.prevll:hover, .nextll:hover {
+  box-shadow: none; /* Hide Shadow on Hover */
+}
+
+
+
+/* Responsive Styles */
+
+@media (max-width: 600px) {
+
+    .nav-container {
+
+        flex-direction: row; /* Keep buttons in a row on small screens */
+
+    }
+
+    .prevll, .nextll {
+
+font-size: 14px; /* Smaller font size for mobile */
+
+        padding: 12px; /* Adjust padding for mobile */
+
+    }
+
+    #skills-container {
+
+        padding: 10px; /* Reduced padding on smaller screens */
+
+    }
+
+}
+
+
+
+
+
+.input-with-indicator {
+outline: none;
+}

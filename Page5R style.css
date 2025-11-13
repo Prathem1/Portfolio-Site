@@ -1,0 +1,253 @@
+/* General reset */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: 'Jost', sans-serif;
+    list-style: none;
+
+    background-color: #f4f4f4;
+
+    color: #333;
+
+}
+a {
+    text-decoration: none;
+color: white;
+}
+
+.date-input {
+  display: flex;
+
+            justify-content: flex-end;
+  }
+
+
+
+.certification-line,
+.certification-description,
+.project-line,
+.project-description {
+    outline: none;
+}
+
+.project-container {
+
+    max-width: 800px;
+
+    margin: 50px auto;
+
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+#projects {
+    white-space: nowrap;
+    overflow-x: auto;
+    cursor: grab; /* Optional: changes cursor to indicate drag */
+}
+
+
+
+h1 {
+
+    text-align: left;
+
+    margin-bottom: 30px;
+
+    background: linear-gradient(#0000FF, #C72BE3);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+/* Input container styling */
+
+#project-input-container {
+
+    border: 1px solid #ccc;
+
+    padding: 15px;
+
+    border-radius: 5px;
+
+    background-color: #f9f9f9;
+
+    min-height: 150px;
+
+}
+
+/* Button styling */
+
+.project-nav-button {
+  margin-top: 20px;
+width: 100%;
+
+    padding: 12px;
+
+    background-color: #007BFF; /* Primary color */
+
+    border: none;
+
+    border-radius: 5px; /* Rounded edges */
+
+    color: white;
+
+    font-size: 18px; /* Increased font size */
+
+    font-weight: bold; /* Bold text */
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s; /* Smooth transitions */
+
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* Subtle shadow */
+}
+
+.project-nav-button:hover {
+
+    background-color: #0056b3;
+
+    transform: translateY(-1px);
+
+}
+
+
+
+
+
+
+
+
+.cross-nav-button {
+  margin-top: 10px;
+width: 1.2cm;
+height:0.8cm;
+    padding: 0px;
+   
+    background-color: #007BFF; /* Primary color */
+
+    border: none;
+
+    border-radius: 5px; /* Rounded edges */
+
+    color: white;
+
+    font-size: 28px; /* Increased font size */
+    font-weight: bold; /* Bold text */
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s; /* Smooth transitions */
+
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* Subtle shadow */
+}
+.cross-nav-button:hover {
+
+    background-color: #0056b3;
+
+    transform: translateY(-1px);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Next and Previous button container */
+
+.navigation-controls {
+
+    display: flex;
+
+    justify-content: space-between; /* Keeps buttons at left and right ends */
+
+    gap: 10px; /* Adds space between the buttons */
+
+    margin-top: 20px;
+
+}
+
+/* Styling for Previous and Next buttons */
+
+.prev, .next {
+  margin-top: 10px;
+  background-image: linear-gradient(#6c54fc, #d051fa); /* Background Gradient */
+  color: #FFFFFF;
+  padding: 10px;
+  cursor: pointer;
+  width: 3.8cm;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid transparent; /* Transparent Border */
+  background-clip: padding-box, border-box; 
+  background-origin: border-box;
+  background-image: linear-gradient(#6c54fc, #d051fa), linear-gradient(#6c54fc, #d051fa);
+  font-size: 14px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7); /* Shadow Effect */
+  transition: box-shadow 1s ease, opacity 0.5s ease; /* Smooth Hover Animation */
+}
+
+.prev:hover, .next:hover {
+  box-shadow: none; /* Hide Shadow on Hover */
+}
+
+
+/* Responsive design for mobile */
+
+@media (max-width: 768px) {
+
+    .navigation-controls {
+
+        flex-direction: row; /* Keep buttons in a row on mobile */
+
+    }
+
+    .prev, .next {
+
+font-size: 14px; /* Smaller font size for mobile */
+
+        padding: 12px; /* Adjust padding for mobile */
+
+    }
+
+}
+
+
+
+
+
+.project-description {
+  outline: none;
+}
+  
+
+ .date-input-field{
+            margin-top: 50px;
+        }

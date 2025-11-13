@@ -1,0 +1,116 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+    list-style: none;
+  line-height: 1.6;
+  background-color: #f4f4f4;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  
+}
+
+/* Main Container */
+.main {
+  width: 95%;
+  max-width: 800px;
+  text-align: center;
+  background: #fff;
+  padding: 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+/* Music Player Container */
+.music-container h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #222;
+}
+
+.track {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s;
+}
+.track:hover {
+    
+    outline: none;
+   border-color: #007BFF;
+    
+  }
+
+
+
+
+.track h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  
+}
+
+audio {
+  width: 100%;
+  outline: none;
+}
+
+
+  
+  
+  
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main {
+    padding: 1.5rem;
+  }
+
+  .music-container h1 {
+    font-size: 1.8rem;
+    text-align: left;
+    background: linear-gradient(#0000FF , #C72BE3);
+  -webkit-background-clip: text; /* For Safari */
+  background-clip: text;
+  color: transparent; /* Hides the original text color */
+  font-weight: bold;
+  }
+
+  .track h2 {
+    font-size: 1rem;
+    text-align: left;
+  }
+}
+
+
+
+
+@media (max-width: 1024px) {
+  .main {
+    padding: 1rem;
+  }
+
+  .music-container h1 {
+    font-size: 2rem;
+    text-align: left;
+    background: linear-gradient(#0000FF , #C72BE3);
+  -webkit-background-clip: text; /* For Safari */
+  background-clip: text;
+  color: transparent; /* Hides the original text color */
+  }
+
+  .track h2 {
+    font-size: 0.9rem;
+    text-align: left;
+  }
+}

@@ -1,0 +1,218 @@
+/* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+body {
+    font-family: 'Jost', sans-serif;
+    list-style: none;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1 {
+    text-align: left;
+    margin-bottom: 30px;
+    background: linear-gradient(#0000FF, #C72BE3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.certification-line,
+.certification-description {
+    outline: none;
+}
+
+.input-with-certification {
+    white-space: nowrap;
+    overflow-x: auto;
+    cursor: grab; /* Optional: changes cursor to indicate drag */
+}
+
+/* Certification Container */
+.certification-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Input container styling */
+.certification-input-container { /* Changed the ID to a class to avoid conflicts */
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    min-height: 150px;
+}
+
+/* Certification line styling */
+.certification-line {
+    margin-bottom: 10px; /* Space between certification entries */
+}
+
+.date-input {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.certification-description {
+    outline: none;
+}
+
+/* Button styling */
+.certification-nav-button {
+    width: 100%;
+
+    padding: 12px;
+
+    background-color: #007BFF; /* Primary color */
+
+    border: none;
+
+    border-radius: 5px; /* Rounded edges */
+
+    color: white;
+
+    font-size: 18px; /* Increased font size */
+
+    font-weight: bold; /* Bold text */
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s; /* Smooth transitions */
+
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* Subtle shadow */
+}
+
+.certification-nav-button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-1px); /* Lift effect on hover */
+}
+
+
+
+.certification-date-input {
+    display: flex; /* Use flexbox for alignment */
+    justify-content: flex-end; /* Align content to the right */
+    margin-top: 15px; /* Add margin at the top if needed */
+}
+
+
+
+
+
+
+
+.cross-nav-button {
+  margin-top: 10px;
+width: 1.2cm;
+height:0.8cm;
+    padding: 0px;
+   
+    background-color: #007BFF; /* Primary color */
+
+    border: none;
+
+    border-radius: 5px; /* Rounded edges */
+
+    color: white;
+
+    font-size: 28px; /* Increased font size */
+    font-weight: bold; /* Bold text */
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s; /* Smooth transitions */
+
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* Subtle shadow */
+}
+.project-nav-button:hover {
+
+    background-color: #0056b3;
+
+    transform: translateY(-1px);
+
+}
+
+
+
+
+
+
+
+
+
+.certification-navigation-buttons {
+    margin-top: 20px;  /* Space above the button container */
+}
+
+.navigation-controls {
+    display: flex;  /* Use flexbox for layout */
+    justify-content: space-between;  /* Space between buttons */
+    align-items: center;  /* Center items vertically */
+    margin-top: 10px;  /* Space above the navigation buttons */
+}
+
+
+
+.prev,
+.next {
+  margin-top: 20px;
+  background-image: linear-gradient(#6c54fc, #d051fa); /* Background Gradient */
+  color: #FFFFFF;
+  padding: 10px;
+  cursor: pointer;
+  width: 3.8cm;
+  opacity: 1;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid transparent; /* Transparent Border */
+  background-clip: padding-box, border-box; 
+  background-origin: border-box;
+  background-image: linear-gradient(#6c54fc, #d051fa), linear-gradient(#6c54fc, #d051fa);
+  font-size: 14px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7); /* Shadow Effect */
+  transition: box-shadow 1s ease, opacity 0.5s ease; /* Smooth Transition */
+}
+
+.prev:hover,
+.next:hover {
+  box-shadow: none; /* Shadow Hidden on Hover */
+}
+
+
+
+
+/* Line below the buttons */
+.line {
+    height: 2px;  /* Height of the line */
+    background-color: black;  /* Color of the line */
+    margin-top: 10px;  /* Space above the line */
+    width: 100%;  /* Full width of the container */
+}
+
+/* Responsive design adjustments */
+@media (max-width: 768px) {
+    .prev,
+    .next {
+font-size: 14px; /* Smaller font size for mobile */
+
+        padding: 12px; /* Adjust padding for mobile */
+    }
+
+    .navigation-controls {
+        flex-direction: row;  /* Keep buttons in a row on smaller screens */
+        justify-content: space-between;  /* Ensure space between buttons */
+    }
+}

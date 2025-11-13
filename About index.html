@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>CodePen - Aboutme.html</title>
+  <link rel="stylesheet" href="About style.css">
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<DOCTYPE html>
+
+<html>
+
+<head>
+
+  <title>Second Webpage</title>
+
+  <link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+
+  <style>
+
+    body {
+
+      font-family: 'Jost', sans-serif;
+
+      list-style: none;
+
+      text-decoration: none;
+
+      scroll-behavior: smooth;
+
+      user-select: none;
+
+      letter-spacing: 0.4px;
+
+      font-size: 16px;
+
+      -webkit-font-smoothing: none;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+ <!-- Navbar Container -->
+        <div id="navbar-container">
+          <nav class="navbar">
+            <img src="https://i.ibb.co/Kwnd1Ds/image-1.png" class="naam" alt="Logo" style="cursor: pointer;">
+            <div class="menu-icon" align="right">&#9776;</div>
+            <ul class="menu" id="menu">
+              <br>
+              <li><a href="noni index.html">Home</a></li>
+              <li><a href="About index.html">Education</a></li>
+              <li><a href="#target-section">Contact</a></li>
+              <li><a href="Service index.html">Services</a></li>
+              <header>
+                <div class="right-align" style="margin-top: -2px;">
+                  <button type="submit" class="downl">
+                    <a href="Page1R index.html" style="font-size: calc(1em + 2px); color: #FFFFFF"><b>Generate CV</b></a>
+                  </button>
+                </div>
+              </header>
+              <br>
+            </ul>
+          </nav>
+        </div>
+       
+
+        <!-- Inline JavaScript -->
+        <script>
+          // Function to set up the menu toggle functionality
+          function setupToggleMenu() {
+            const menu = document.getElementById('menu');
+            const menuIcon = document.querySelector('.menu-icon');
+       
+            function toggleMenu() {
+              menu.classList.toggle('active');
+              menuIcon.innerHTML = menu.classList.contains('active') ? '&times;' : '&#9776;';
+            }
+       
+            menuIcon.addEventListener('click', toggleMenu);
+       
+            // Close the nav when any menu item is clicked
+            document.querySelectorAll('.menu li a').forEach(link => {
+              link.addEventListener('click', () => {
+                menu.classList.remove('active');
+                menuIcon.innerHTML = '&#9776;';
+              });
+            });
+          }
+       
+          // Call setupToggleMenu on page load
+          window.addEventListener('load', setupToggleMenu);
+        </script>
+  
+
+
+
+
+
+
+
+       
+  <div class="working">
+          <div class="scroll-content">
+    
+<div class="box">
+    <h2 >EDUCATION</h2>
+</div>
+    
+
+        <div class="idea">
+
+          <div class="header">
+
+            <h4>Pursing</h4>
+
+            <h3>Batchelor of Computer <br> Applications (B.C.A)</h3>
+
+            <p> Specialization:<br> Computer Application, I. K. Gujral Punjab Technical University, Amritsar, Campus.</p>
+</div>
+
+        </div>
+            
+            <div class="idea">
+
+          <div class="header">
+            <h4>2019-2021</h4>
+            <h3>Senior Secondary, <br> Education</h3>
+
+            <p>Senior Secondary,<br> Humanities (Arts). Pawan Seh Shiksha Kendar Senior Secondary School, Punjab School Education Board, Amritsar.</p>
+
+          </div>
+        </div>
+
+        <div class="idea">
+
+          <div class="header">
+
+            <h4>2017-2019</h4>
+
+            <h3>Secondary Education</h3>
+
+            <p>Secondary Education,<br> Pawan Seh Shiksha Kendar Senior Secondary School, Punjab School Education Board, Amritsar.</p>
+
+          </div>
+
+        </div></div>
+
+     
+
+  
+
+            <div class="scroll-content">
+<div class="box">
+    <h2>TRAINING</h2>
+  </div>
+        <div class="idea">
+
+          <div class="header">
+
+            <h4>2024: June</h4>
+
+            <h3>Institutional & Online Training</h3>
+
+            <p>Institutional Training:<br> Advance Web Designing & Development, I.K.G PTU.<br>Online Training:<br>Responsive Web Designing (cert) Training.</p>
+
+          </div>
+
+        </div>
+
+        <div class="idea">
+
+          <div class="header">
+
+            <h4>2023: November</h4>
+
+            <h3>Hardware Training</h3>
+
+            <p>Computer System Assembly and Troubleshooting, Through Hands-on Experience. Training Included Hardware Diagnostics and Repair Techniques.</p>
+
+          </div>
+
+        </div>
+
+        <div class="idea">
+
+          <div class="header">
+
+            <h4>UPCOMING</h4>
+
+            <p></p>
+
+          </div>
+
+        </div></div>
+        
+        
+
+      
+<!-- partial -->
+  <script src="About script.js"></script>
+</body>
+</html>

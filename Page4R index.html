@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CV Generator - Work Experience</title>
+    <link rel="stylesheet" href="Page4R style.css">
+    
+    
+<link href='https://fonts.googleapis.com/css?family=Jost' rel='stylesheet'>
+    
+    
+<script defer>
+    // Function to save form data to session storage
+    function saveFormData() {
+        sessionStorage.setItem("companyName", document.getElementById("company-name").value);
+        sessionStorage.setItem("position", document.getElementById("position").value);
+        sessionStorage.setItem("startMonth", document.getElementById("start-month").value);
+        sessionStorage.setItem("startYear", document.getElementById("start-year").value);
+        sessionStorage.setItem("endMonth", document.getElementById("end-month").value);
+        sessionStorage.setItem("endYear", document.getElementById("end-year").value);
+        sessionStorage.setItem("tillNow", document.getElementById("till-now").checked);
+
+        const expertiseContent = document.getElementById("expertise-text-area").innerHTML;
+        sessionStorage.setItem("expertise", expertiseContent);
+    }
+
+    // Function to populate form data from session storage
+    function populateFormData() {
+        document.getElementById("company-name").value = sessionStorage.getItem("companyName") || "";
+        document.getElementById("position").value = sessionStorage.getItem("position") || "";
+        document.getElementById("start-month").value = sessionStorage.getItem("startMonth") || "";
+        document.getElementById("start-year").value = sessionStorage.getItem("startYear") || "";
+        document.getElementById("end-month").value = sessionStorage.getItem("endMonth") || "";
+        document.getElementById("end-year").value = sessionStorage.getItem("endYear") || "";
+
+        // Set the checkbox state
+        const tillNow = sessionStorage.getItem("tillNow") === "true";
+        document.getElementById("till-now").checked = tillNow;
+        toggleEndingDate();
+
+        // Populate expertise content
+        const expertise = sessionStorage.getItem("expertise");
+        document.getElementById("expertise-text-area").innerHTML =
+            expertise || "<b class='editable-expertise' contenteditable='true'>Please specify your role:</b>" +
+            "<div contenteditable='true' class='custom-padding'>० key responsibilities.</div>";
+    }  
+
+    // Function to toggle Ending Date fields
+    function toggleEndingDate() {
+        const endMonthInput = document.getElementById("end-month");
+        const endYearInput = document.getElementById("end-year");
+        const tillNowCheckbox = document.getElementById("till-now");
+
+        if (tillNowCheckbox.checked) {
+            endMonthInput.value = "";
+            endYearInput.value = "";
+            endMonthInput.disabled = true;
+            endYearInput.disabled = true;
+        } else {
+            endMonthInput.disabled = false;
+            endYearInput.disabled = false;
+        }
+        saveFormData();
+    }
+
+    // Function to add a new expertise line
+    function addExpertiseLine() {
+        const expertiseTextArea = document.getElementById("expertise-text-area");
+        const existingLines = expertiseTextArea.querySelectorAll("div").length;
+
+        if (existingLines < 5) {
+            const newExpertiseLine = document.createElement("div");
+            newExpertiseLine.contentEditable = true;
+            newExpertiseLine.className = "custom-padding";
+            newExpertiseLine.innerHTML = "० key responsibilities.";
+            expertiseTextArea.appendChild(newExpertiseLine);
+            saveFormData();
+        } else {
+            alert("Maximum of 5 lines allowed.");
+        }
+    }
+
+    // Function to load data for work experience display
+    function loadWorkExperience() {
+        const workExperience = document.getElementById('work-experience');
+        let content = '';
+        const companyName = sessionStorage.getItem('companyName');
+        const position = sessionStorage.getItem('position');
+        const startMonth = sessionStorage.getItem('startMonth');
+        const startYear = sessionStorage.getItem('startYear');
+        const endMonth = sessionStorage.getItem('endMonth');
+        const endYear = sessionStorage.getItem('endYear');
+        const tillNow = sessionStorage.getItem('tillNow') === "true";
+        const expertise = sessionStorage.getItem('expertise');
+
+        const isAnyFieldFilled = companyName || position || (startMonth && startYear && (endMonth && endYear || tillNow)) || expertise;
+
+        if (isAnyFieldFilled) {
+            content += `<p style="text-align: center; font-size: 17px; margin-bottom: -25px; margin-top: -17px;"><b>WORK EXPERIENCE</b></p>`;
+            if (companyName) content += `<p class="companyn"><strong>${companyName}</strong></p>`;
+            if (position) content += `<p class="positionn"><strong>Position:</strong> ${position}</p>`;
+            if (startMonth && startYear) {
+                if (tillNow) {
+                    content += `<p style="text-align:right;"><b>${startMonth} ${startYear} - Till Now</b></p>`;
+                } else if (endMonth && endYear) {
+                    content += `<p style="text-align:right;"><b>${startMonth} ${startYear} - ${endMonth} ${endYear}</b></p>`;
+                }
+            }
+            if (expertise) content += `<div class="contt">${expertise}</div>`;
+            content += `<hr style="border: none; border-top: 1px solid black;">`;
+        }
+
+        workExperience.innerHTML = content || '';
+    }
+
+    // Call populateFormData on page load
+    window.onload = function() {
+        populateFormData();
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', saveFormData);
+        });
+        document.getElementById("expertise-text-area").addEventListener('input', saveFormData);
+    };
+</script>
+</head>
+<body>
+    
+<div class="noni">
+    <div id="work-experience-container">
+        <h1 style="margin-bottom: 30px;">Work Experience</h1>
+        <div class="work-experience-entry">
+            <h3>WORK EXPERIENCE</h3>
+
+            <label>Company Name</label>
+            <div class="input-line">
+                <input type="text" id="company-name" placeholder="Enter company name" required>
+            </div>
+
+            <label>Position</label>
+            <div class="input-line">
+                <input type="text" id="position" placeholder="Enter position" required>
+            </div>
+
+
+            <div id="skills-container-new">
+                <div id="expertise-text-area" contenteditable="true">
+                    <b class="editable-expertise" contenteditable="true">Please specify your role</b>
+                    <div contenteditable="true" class="custom-padding">० Key responsibilities.</div>
+                </div>
+            </div>
+
+            <label>Starting Date</label>
+            <div class="input-line">
+                <input type="text" id="start-month" placeholder="Month" required>
+                <input type="text" id="start-year" placeholder="Year" required>
+            </div>
+
+            <label>Ending Date</label>
+            <div class="input-line">
+                <input type="text" id="end-month" placeholder="Month">
+                <input type="text" id="end-year" placeholder="Year">
+            </div>
+            <div class="input-line">
+                <label>
+                    <input type="checkbox" id="till-now" onchange="toggleEndingDate()"> Present
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="rrr">
+        <button type="button" class="add" onclick="addExpertiseLine()"><b>Add Line</b></button>
+    </div>
+
+    <div class="button-container">
+        <button onclick="goBack()" class="prevoo"><a href="Page3R index.html"><b>Previous</b></a></button>
+        <button onclick="finishCV()" class="nextoo"><a href="Page5R index.html"><b>Next</b></a></button>
+    </div>
+</div>
+
+</body>
+</html>
